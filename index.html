@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>رويال لأعمال التكييف والصيانة | الجيزة والقاهرة الكبرى</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #07131f;
@@ -18,157 +18,929 @@
       --border: rgba(255, 255, 255, 0.12);
       --gold: #ffd166;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
+      position: relative;
       font-family: 'Cairo', sans-serif;
-      color: var(--text);
-      line-height: 1.7;
       background:
         radial-gradient(circle at 15% 15%, rgba(0, 194, 255, 0.18), transparent 40%),
         radial-gradient(circle at 85% 20%, rgba(56, 242, 197, 0.14), transparent 38%),
         var(--bg);
+      color: var(--text);
+      line-height: 1.7;
       min-height: 100vh;
+      overflow-x: hidden;
     }
+
+    /* علامة مائية خفيفة جداً في الخلفية */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url("1000073537.png") center 45% / min(540px, 76vw) no-repeat;
+      opacity: 0.055;
+      filter: grayscale(20%) contrast(1.1);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header, main, footer { position: relative; z-index: 1; }
     .container { width: min(1120px, 92%); margin: 0 auto; }
+
     header {
-      position: sticky; top: 0; z-index: 20;
-      background: rgba(7, 19, 31, 0.9);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 19, 31, 0.82);
       border-bottom: 1px solid var(--border);
     }
-    .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
-    .brand { font-weight: 800; font-size: 1.15rem; color: var(--text); text-decoration: none; }
-    .brand span { color: var(--accent); }
-    .nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
-    .nav-links a { color: var(--muted); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
-    .nav-links a:hover { color: var(--text); }
-    .hero { padding: 48px 0 32px; }
-    .hero-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 28px; align-items: center; }
-    .badge {
-      display: inline-block; padding: 6px 14px; border-radius: 999px;
-      background: rgba(0, 194, 255, 0.14); border: 1px solid rgba(0, 194, 255, 0.35);
-      color: var(--accent-2); font-size: 0.88rem; font-weight: 700; margin-bottom: 14px;
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 12px;
     }
-    h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.25; font-weight: 800; margin-bottom: 12px; }
-    .hero p { color: var(--muted); margin-bottom: 20px; }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-    .btn { display: inline-block; padding: 12px 20px; border-radius: 12px; text-decoration: none; font-weight: 700; border: 1px solid transparent; }
-    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #05121d; }
-    .btn-secondary { background: var(--card); color: var(--text); border-color: var(--border); }
-    .hero-media img { width: 100%; height: 300px; object-fit: cover; border-radius: 16px; border: 1px solid var(--border); display: block; }
-    .section { padding: 24px 0 48px; }
-    .section-title { font-size: 1.35rem; font-weight: 800; margin-bottom: 16px; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
-    .card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; }
-    .card h3 { color: var(--gold); font-size: 1.05rem; margin-bottom: 8px; }
-    .card p { color: var(--muted); font-size: 0.94rem; }
-    .gallery-img { width: 100%; height: 220px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); display: block; }
-    .booking-box { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; }
-    .booking-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 12px; }
-    .booking-form input, .booking-form select {
-      width: 100%; padding: 12px 14px; border-radius: 12px;
-      border: 1px solid var(--border); background: #091d30; color: var(--text); font-family: inherit;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
     }
-    footer { border-top: 1px solid var(--border); padding: 22px 0; margin-top: 28px; color: var(--muted); font-size: 0.9rem; text-align: center; }
+    .brand-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 1.05rem; line-height: 1.2; }
+    .brand-sub { color: var(--accent-2); font-size: 0.82rem; font-weight: 600; }
+
+    .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04131e;
+      box-shadow: 0 10px 24px rgba(0, 194, 255, 0.26);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .hero {
+      padding: 46px 0 34px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 194, 255, 0.12);
+      border: 1px solid rgba(0, 194, 255, 0.35);
+      color: var(--accent-2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 14px;
+    }
+    h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 1.03rem; margin-bottom: 22px; }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+
+    .banner-frame {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 209, 102, 0.38);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+      background: #0c2238;
+    }
+    .banner-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .stat strong { display: block; font-size: 1.12rem; color: var(--accent-2); }
+    .stat span { color: var(--muted); font-size: 0.85rem; }
+
+    .profile-card {
+      background: linear-gradient(160deg, rgba(16, 44, 72, 0.96), rgba(9, 24, 40, 0.96));
+      border: 1px solid rgba(0, 194, 255, 0.28);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      margin-top: 18px;
+    }
+    .profile-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .profile-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .rating-row { color: var(--gold); font-weight: 700; font-size: 0.94rem; }
+    .profile-list { list-style: none; display: grid; gap: 10px; margin: 14px 0 18px; }
+    .profile-list li {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .profile-list span { color: var(--muted); }
+    .profile-list strong { direction: ltr; }
+
+    section { padding: 32px 0; }
+    .section-head { margin-bottom: 18px; }
+    .section-head h2 { font-size: 1.65rem; font-weight: 800; }
+    .section-head p { color: var(--muted); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 14px;
+    }
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .service-card h3 { font-size: 1.08rem; margin-bottom: 6px; color: var(--accent-2); }
+    .service-card p { color: var(--muted); font-size: 0.92rem; }
+
+    .booking-box {
+      background: var(--card);
+      border: 1px solid rgba(0, 194, 255, 0.3);
+      border-radius: 24px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 26px;
+      align-items: start;
+    }
+    .form-grid { display: grid; gap: 14px; }
+    .field label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(5, 16, 28, 0.85);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+    .review {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .stars { color: var(--gold); font-size: 0.95rem; margin-bottom: 8px; }
+    .review p { font-size: 0.95rem; margin-bottom: 10px; }
+    .review small { color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 40px;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .booking-box { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
   <header>
     <div class="container nav">
-      <a class="brand" href="#top">رويال <span>للتكييف</span></a>
-      <nav class="nav-links">
-        <a href="#services">الخدمات</a>
-        <a href="#gallery">أعمالنا</a>
-        <a href="#booking">الحجز</a>
-      </nav>
+      <a href="#" class="brand">
+        <img src="1000073537.png" alt="رويال لأعمال التكييف والصيانة" class="brand-avatar" />
+        <div>
+          <div class="brand-title">رويال لأعمال التكييف والصيانة</div>
+          <div class="brand-sub">الجيزة والقاهرة الكبرى</div>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="#booking" class="btn btn-primary">احجز صيانتك الآن</a>
+        <a href="tel:01158097319" class="btn btn-ghost">اطلب الدعم الفني</a>
+      </div>
     </div>
   </header>
 
-  <main id="top">
+  <main class="container">
     <section class="hero">
-      <div class="container hero-grid">
+      <div>
+        <div class="pill">الجيزة والقاهرة الكبرى</div>
+        <h1><span>رويال</span> لأعمال التكييف والصيانة</h1>
+        <p>
+          تنفيذ وتجهيز وصيانة أنظمة التكييف للمنازل والتجاري والمولات والمشاريع، مع صيانة دورية
+          ومد مواسير وتجهيزات متكاملة.
+        </p>
+        <div class="hero-cta">
+          <a href="#booking" class="btn btn-primary">احجز صيانتك الآن</a>
+          <a href="https://www.facebook.com/1695574602572804" target="_blank" rel="noopener" class="btn btn-ghost">تواصل مع الدعم الفني</a>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <strong>الجيزة والقاهرة</strong>
+            <span>نطاق خدمة متكامل</span>
+          </div>
+          <div class="stat">
+            <strong>مشاريع ومولات</strong>
+            <span>كونسيلد ومركزي وVRF</span>
+          </div>
+          <div class="stat">
+            <strong>صيانة دورية</strong>
+            <span>فحص وتشغيل مستمر</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="banner-frame">
+          <img src="1000073538.jpg" alt="بانر رويال لأعمال التكييف والصيانة" />
+        </div>
+        <aside class="profile-card">
+          <div class="profile-top">
+            <img src="1000073537.png" alt="شعار رويال" class="profile-logo" />
+            <div>
+              <div style="font-weight: 800; font-size: 1.08rem;">رويال لأعمال التكييف والصيانة</div>
+              <div class="rating-row">★★★★★ <span>4.9/5 تقييم العملاء</span></div>
+            </div>
+          </div>
+          <ul class="profile-list">
+            <li><span>خط مباشر 1</span><strong>01158097319</strong></li>
+            <li><span>خط مباشر 2</span><strong>01221664210</strong></li>
+            <li><span>النطاق</span><strong style="direction: rtl;">الجيزة والقاهرة الكبرى</strong></li>
+          </ul>
+          <a href="https://wa.me/201158097319" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">
+            تواصل مع الدعم الفني
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="section-head">
+        <h2>خدماتنا</h2>
+        <p>منازل، تجاري، مولات، مشاريع، صيانة دورية، مد مواسير وتجهيزات.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>منازل</h3>
+          <p>فك وتركيب وتنظيف وصيانة أجهزة التكييف المنزلية.</p>
+        </div>
+        <div class="service-card">
+          <h3>تجاري</h3>
+          <p>تجهيز وصيانة التكييف للشركات والمعارض والمحلات.</p>
+        </div>
+        <div class="service-card">
+          <h3>مولات</h3>
+          <p>متابعة وتشغيل أنظمة التبريد في المراكز التجارية.</p>
+        </div>
+        <div class="service-card">
+          <h3>مشاريع</h3>
+          <p>تنفيذ المشروعات وأنظمة الكونسيلد والمركزي وVRF.</p>
+        </div>
+        <div class="service-card">
+          <h3>صيانة دورية</h3>
+          <p>فحص وقائي يحافظ على كفاءة التشغيل وتقليل الأعطال.</p>
+        </div>
+        <div class="service-card">
+          <h3>مد مواسير وتجهيزات</h3>
+          <p>تأسيس شبكات النحاس والعزل والتجهيزات قبل التشطيب.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking">
+      <div class="booking-box">
         <div>
-          <span class="badge">الجيزة والقاهرة الكبرى</span>
-          <h1>رويال لأعمال التكييف والصيانة</h1>
-          <p>تركيب وصيانة وتنظيف وشحن فريون لجميع أنواع التكييفات بدقة وسرعة، مع متابعة فنية للبيوت والشركات والمحلات.</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="tel:01158097319">اتصل الآن: 01158097319</a>
-            <a class="btn btn-secondary" href="https://wa.me/201221664210" target="_blank" rel="noopener">واتساب: 01221664210</a>
-          </div>
+          <div class="pill">حجز سريع</div>
+          <h2 style="font-size: 1.65rem; font-weight: 800; margin-bottom: 10px;">احجز صيانتك الآن</h2>
+          <p style="color: var(--muted); margin-bottom: 14px;">
+            اكتب اسمك ورقم التليفون واختر نوع الخدمة ليتم إرسال طلبك مباشرة على واتساب داخل الجيزة والقاهرة الكبرى.
+          </p>
+          <p style="color: var(--accent-2); font-size: 0.92rem; font-weight: 700;">
+            01158097319 — 01221664210
+          </p>
         </div>
-        <div class="hero-media">
-          <img src="1000073537.png" alt="رويال لأعمال التكييف والصيانة" />
-        </div>
-      </div>
-    </section>
 
-    <section id="services" class="section">
-      <div class="container">
-        <h2 class="section-title">خدماتنا</h2>
-        <div class="cards">
-          <div class="card">
-            <h3>التركيب والتأسيس</h3>
-            <p>تركيب وحدات التكييف وتأسيس المواسير بشكل منظم يضمن أعلى كفاءة وأطول عمر افتراضي.</p>
+        <form class="form-grid" id="bookingForm">
+          <div class="field">
+            <label for="clientName">الاسم</label>
+            <input type="text" id="clientName" name="clientName" placeholder="اكتب اسمك" required />
           </div>
-          <div class="card">
-            <h3>الصيانة الدورية</h3>
-            <p>فحص الأعطال والبطاقات والكمبروسور وحل مشاكل التسريب والضعف في التبريد.</p>
+          <div class="field">
+            <label for="clientPhone">رقم التليفون</label>
+            <input type="tel" id="clientPhone" name="clientPhone" placeholder="01xxxxxxxxx" required />
           </div>
-          <div class="card">
-            <h3>الغسيل والتنظيف</h3>
-            <p>تنظيف عميق للوحدة الداخلية والخارجية لتحسين جودة الهواء وتقليل استهلاك الكهرباء.</p>
-          </div>
-          <div class="card">
-            <h3>شحن الفريون</h3>
-            <p>قياس الضغوط بدقة وشحن الفريون المناسب بعد التأكد من سلامة الدائرة.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="gallery" class="section">
-      <div class="container">
-        <h2 class="section-title">نماذج من الشغل</h2>
-        <div class="cards">
-          <div class="card"><img class="gallery-img" src="1000073538.jpg" alt="أعمال صيانة التكييفات" /></div>
-          <div class="card"><img class="gallery-img" src="1000073537.png" alt="هوية رويال لأعمال التكييف" /></div>
-        </div>
-      </div>
-    </section>
-
-    <section id="booking" class="section">
-      <div class="container">
-        <div class="booking-box">
-          <h2 class="section-title" style="margin-bottom: 4px;">احجز فني التكييف</h2>
-          <p style="color: var(--muted);">الجيزة والقاهرة الكبرى — 01158097319 / 01221664210</p>
-          <form id="bookingForm" class="booking-form">
-            <input type="text" id="clientName" placeholder="الاسم" required />
-            <input type="tel" id="clientPhone" placeholder="رقم الموبايل" required />
-            <select id="serviceType">
-              <option value="صيانة وتصليح">صيانة وتصليح</option>
-              <option value="تركيب وتأسيس">تركيب وتأسيس</option>
-              <option value="غسيل وتنظيف">غسيل وتنظيف</option>
-              <option value="شحن فريون">شحن فريون</option>
+          <div class="field">
+            <label for="serviceType">نوع الخدمة</label>
+            <select id="serviceType" name="serviceType" required>
+              <option value="صيانة">صيانة</option>
+              <option value="فك">فك</option>
+              <option value="تركيب">تركيب</option>
+              <option value="صيانة دورية">صيانة دورية</option>
+              <option value="مد مواسير وتجهيزات">مد مواسير وتجهيزات</option>
+              <option value="مشاريع ومولات">مشاريع ومولات</option>
             </select>
-            <button type="submit" class="btn btn-primary">إرسال الطلب واتساب</button>
-          </form>
+          </div>
+          <div class="field">
+            <label for="notes">ملاحظات إضافية (اختياري)</label>
+            <textarea id="notes" name="notes" rows="2" placeholder="عدد الأجهزة أو تفاصيل سريعة"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">احجز صيانتك الآن</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="feedback">
+      <div class="section-head">
+        <h2>آراء العملاء</h2>
+        <p>تقييمات وتجارب عملية في الجيزة والقاهرة الكبرى.</p>
+      </div>
+      <div class="reviews-grid">
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>"شغل منظم والتزام بالمواعيد في التركيب وتأسيس المواسير."</p>
+          <small>عميل — القاهرة الكبرى</small>
+        </div>
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>"متابعة ممتازة للتكييف التجاري والصيانة الدورية."</p>
+          <small>إدارة نشاط تجاري — الجيزة</small>
+        </div>
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>"تشخيص دقيق للأعطال ودعم فني سريع."</p>
+          <small>عميل — قطاع سكني</small>
         </div>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container">© رويال لأعمال التكييف والصيانة — الجيزة والقاهرة الكبرى</div>
+  <footer class="container">
+    <div><strong>رويال لأعمال التكييف والصيانة</strong> — الجيزة والقاهرة الكبرى</div>
+    <div>01158097319 | 01221664210</div>
   </footer>
 
   <script>
     document.getElementById('bookingForm').addEventListener('submit', function (e) {
       e.preventDefault();
-      var name = document.getElementById('clientName').value.trim();
-      var phone = document.getElementById('clientPhone').value.trim();
-      var service = document.getElementById('serviceType').value;
-      var msg = 'طلب حجز فني تكييف - رويال%0Aالاسم: ' + encodeURIComponent(name) + '%0Aالموبايل: ' + encodeURIComponent(phone) + '%0Aالخدمة: ' + encodeURIComponent(service);
-      window.open('https://wa.me/201221664210?text=' + msg, '_blank', 'noopener');
+      const name = document.getElementById('clientName').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      const service = document.getElementById('serviceType').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      const msg =
+        `طلب خدمة - رويال لأعمال التكييف والصيانة\n` +
+        `الاسم: ${name}\n` +
+        `رقم التليفون: ${phone}\n` +
+        `نوع الخدمة: ${service}\n` +
+        `النطاق: الجيزة والقاهرة الكبرى` +
+        (notes ? `\nملاحظات: ${notes}` : '');
+
+      window.open(`https://wa.me/201158097319?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رويال لأعمال التكييف والصيانة | الجيزة والقاهرة الكبرى</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #07131f;
+      --card: rgba(14, 35, 56, 0.88);
+      --accent: #00c2ff;
+      --accent-2: #38f2c5;
+      --text: #f4f9ff;
+      --muted: #a6bfd6;
+      --border: rgba(255, 255, 255, 0.12);
+      --gold: #ffd166;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      position: relative;
+      font-family: 'Cairo', sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(0, 194, 255, 0.18), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(56, 242, 197, 0.14), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* علامة مائية خفيفة جداً في الخلفية */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background: url("1000073537.png") center 45% / min(540px, 76vw) no-repeat;
+      opacity: 0.055;
+      filter: grayscale(20%) contrast(1.1);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header, main, footer { position: relative; z-index: 1; }
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(7, 19, 31, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-avatar {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35);
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 1.05rem; line-height: 1.2; }
+    .brand-sub { color: var(--accent-2); font-size: 0.82rem; font-weight: 600; }
+
+    .nav-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #04131e;
+      box-shadow: 0 10px 24px rgba(0, 194, 255, 0.26);
+    }
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .hero {
+      padding: 46px 0 34px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 26px;
+      align-items: center;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0, 194, 255, 0.12);
+      border: 1px solid rgba(0, 194, 255, 0.35);
+      color: var(--accent-2);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.22;
+      margin-bottom: 14px;
+    }
+    h1 span {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 1.03rem; margin-bottom: 22px; }
+    .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+
+    .banner-frame {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 209, 102, 0.38);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
+      background: #0c2238;
+    }
+    .banner-frame img {
+      display: block;
+      width: 100%;
+      height: auto;
+      object-fit: cover;
+    }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .stat {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+    }
+    .stat strong { display: block; font-size: 1.12rem; color: var(--accent-2); }
+    .stat span { color: var(--muted); font-size: 0.85rem; }
+
+    .profile-card {
+      background: linear-gradient(160deg, rgba(16, 44, 72, 0.96), rgba(9, 24, 40, 0.96));
+      border: 1px solid rgba(0, 194, 255, 0.28);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      margin-top: 18px;
+    }
+    .profile-top { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+    .profile-logo {
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+      flex-shrink: 0;
+    }
+    .rating-row { color: var(--gold); font-weight: 700; font-size: 0.94rem; }
+    .profile-list { list-style: none; display: grid; gap: 10px; margin: 14px 0 18px; }
+    .profile-list li {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.92rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .profile-list span { color: var(--muted); }
+    .profile-list strong { direction: ltr; }
+
+    section { padding: 32px 0; }
+    .section-head { margin-bottom: 18px; }
+    .section-head h2 { font-size: 1.65rem; font-weight: 800; }
+    .section-head p { color: var(--muted); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 14px;
+    }
+    .service-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .service-card h3 { font-size: 1.08rem; margin-bottom: 6px; color: var(--accent-2); }
+    .service-card p { color: var(--muted); font-size: 0.92rem; }
+
+    .booking-box {
+      background: var(--card);
+      border: 1px solid rgba(0, 194, 255, 0.3);
+      border-radius: 24px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 26px;
+      align-items: start;
+    }
+    .form-grid { display: grid; gap: 14px; }
+    .field label { display: block; font-size: 0.9rem; font-weight: 700; margin-bottom: 6px; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(5, 16, 28, 0.85);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.95rem;
+    }
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+    .review {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+    }
+    .stars { color: var(--gold); font-size: 0.95rem; margin-bottom: 8px; }
+    .review p { font-size: 0.95rem; margin-bottom: 10px; }
+    .review small { color: var(--muted); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0 40px;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (max-width: 860px) {
+      .hero, .booking-box { grid-template-columns: 1fr; }
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <img src="1000073537.png" alt="رويال لأعمال التكييف والصيانة" class="brand-avatar" />
+        <div>
+          <div class="brand-title">رويال لأعمال التكييف والصيانة</div>
+          <div class="brand-sub">الجيزة والقاهرة الكبرى</div>
+        </div>
+      </a>
+      <div class="nav-actions">
+        <a href="#booking" class="btn btn-primary">احجز صيانتك الآن</a>
+        <a href="tel:01158097319" class="btn btn-ghost">اطلب الدعم الفني</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <div class="pill">الجيزة والقاهرة الكبرى</div>
+        <h1><span>رويال</span> لأعمال التكييف والصيانة</h1>
+        <p>
+          تنفيذ وتجهيز وصيانة أنظمة التكييف للمنازل والتجاري والمولات والمشاريع، مع صيانة دورية
+          ومد مواسير وتجهيزات متكاملة.
+        </p>
+        <div class="hero-cta">
+          <a href="#booking" class="btn btn-primary">احجز صيانتك الآن</a>
+          <a href="https://www.facebook.com/1695574602572804" target="_blank" rel="noopener" class="btn btn-ghost">تواصل مع الدعم الفني</a>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <strong>الجيزة والقاهرة</strong>
+            <span>نطاق خدمة متكامل</span>
+          </div>
+          <div class="stat">
+            <strong>مشاريع ومولات</strong>
+            <span>كونسيلد ومركزي وVRF</span>
+          </div>
+          <div class="stat">
+            <strong>صيانة دورية</strong>
+            <span>فحص وتشغيل مستمر</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="banner-frame">
+          <img src="1000073538.jpg" alt="بانر رويال لأعمال التكييف والصيانة" />
+        </div>
+        <aside class="profile-card">
+          <div class="profile-top">
+            <img src="1000073537.png" alt="شعار رويال" class="profile-logo" />
+            <div>
+              <div style="font-weight: 800; font-size: 1.08rem;">رويال لأعمال التكييف والصيانة</div>
+              <div class="rating-row">★★★★★ <span>4.9/5 تقييم العملاء</span></div>
+            </div>
+          </div>
+          <ul class="profile-list">
+            <li><span>خط مباشر 1</span><strong>01158097319</strong></li>
+            <li><span>خط مباشر 2</span><strong>01221664210</strong></li>
+            <li><span>النطاق</span><strong style="direction: rtl;">الجيزة والقاهرة الكبرى</strong></li>
+          </ul>
+          <a href="https://wa.me/201158097319" target="_blank" rel="noopener" class="btn btn-primary" style="width: 100%;">
+            تواصل مع الدعم الفني
+          </a>
+        </aside>
+      </div>
+    </section>
+
+    <section id="services">
+      <div class="section-head">
+        <h2>خدماتنا</h2>
+        <p>منازل، تجاري، مولات، مشاريع، صيانة دورية، مد مواسير وتجهيزات.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>منازل</h3>
+          <p>فك وتركيب وتنظيف وصيانة أجهزة التكييف المنزلية.</p>
+        </div>
+        <div class="service-card">
+          <h3>تجاري</h3>
+          <p>تجهيز وصيانة التكييف للشركات والمعارض والمحلات.</p>
+        </div>
+        <div class="service-card">
+          <h3>مولات</h3>
+          <p>متابعة وتشغيل أنظمة التبريد في المراكز التجارية.</p>
+        </div>
+        <div class="service-card">
+          <h3>مشاريع</h3>
+          <p>تنفيذ المشروعات وأنظمة الكونسيلد والمركزي وVRF.</p>
+        </div>
+        <div class="service-card">
+          <h3>صيانة دورية</h3>
+          <p>فحص وقائي يحافظ على كفاءة التشغيل وتقليل الأعطال.</p>
+        </div>
+        <div class="service-card">
+          <h3>مد مواسير وتجهيزات</h3>
+          <p>تأسيس شبكات النحاس والعزل والتجهيزات قبل التشطيب.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="booking">
+      <div class="booking-box">
+        <div>
+          <div class="pill">حجز سريع</div>
+          <h2 style="font-size: 1.65rem; font-weight: 800; margin-bottom: 10px;">احجز صيانتك الآن</h2>
+          <p style="color: var(--muted); margin-bottom: 14px;">
+            اكتب اسمك ورقم التليفون واختر نوع الخدمة ليتم إرسال طلبك مباشرة على واتساب داخل الجيزة والقاهرة الكبرى.
+          </p>
+          <p style="color: var(--accent-2); font-size: 0.92rem; font-weight: 700;">
+            01158097319 — 01221664210
+          </p>
+        </div>
+
+        <form class="form-grid" id="bookingForm">
+          <div class="field">
+            <label for="clientName">الاسم</label>
+            <input type="text" id="clientName" name="clientName" placeholder="اكتب اسمك" required />
+          </div>
+          <div class="field">
+            <label for="clientPhone">رقم التليفون</label>
+            <input type="tel" id="clientPhone" name="clientPhone" placeholder="01xxxxxxxxx" required />
+          </div>
+          <div class="field">
+            <label for="serviceType">نوع الخدمة</label>
+            <select id="serviceType" name="serviceType" required>
+              <option value="صيانة">صيانة</option>
+              <option value="فك">فك</option>
+              <option value="تركيب">تركيب</option>
+              <option value="صيانة دورية">صيانة دورية</option>
+              <option value="مد مواسير وتجهيزات">مد مواسير وتجهيزات</option>
+              <option value="مشاريع ومولات">مشاريع ومولات</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="notes">ملاحظات إضافية (اختياري)</label>
+            <textarea id="notes" name="notes" rows="2" placeholder="عدد الأجهزة أو تفاصيل سريعة"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">احجز صيانتك الآن</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="feedback">
+      <div class="section-head">
+        <h2>آراء العملاء</h2>
+        <p>تقييمات وتجارب عملية في الجيزة والقاهرة الكبرى.</p>
+      </div>
+      <div class="reviews-grid">
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>"شغل منظم والتزام بالمواعيد في التركيب وتأسيس المواسير."</p>
+          <small>عميل — القاهرة الكبرى</small>
+        </div>
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>"متابعة ممتازة للتكييف التجاري والصيانة الدورية."</p>
+          <small>إدارة نشاط تجاري — الجيزة</small>
+        </div>
+        <div class="review">
+          <div class="stars">★★★★★</div>
+          <p>"تشخيص دقيق للأعطال ودعم فني سريع."</p>
+          <small>عميل — قطاع سكني</small>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div><strong>رويال لأعمال التكييف والصيانة</strong> — الجيزة والقاهرة الكبرى</div>
+    <div>01158097319 | 01221664210</div>
+  </footer>
+
+  <script>
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const name = document.getElementById('clientName').value.trim();
+      const phone = document.getElementById('clientPhone').value.trim();
+      const service = document.getElementById('serviceType').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      const msg =
+        `طلب خدمة - رويال لأعمال التكييف والصيانة\n` +
+        `الاسم: ${name}\n` +
+        `رقم التليفون: ${phone}\n` +
+        `نوع الخدمة: ${service}\n` +
+        `النطاق: الجيزة والقاهرة الكبرى` +
+        (notes ? `\nملاحظات: ${notes}` : '');
+
+      window.open(`https://wa.me/201158097319?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
     });
   </script>
 </body>
