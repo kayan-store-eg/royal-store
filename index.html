@@ -33,8 +33,7 @@
     .container { width: min(1120px, 92%); margin: 0 auto; }
     header {
       position: sticky; top: 0; z-index: 20;
-      background: rgba(7, 19, 31, 0.88);
-      backdrop-filter: blur(10px);
+      background: rgba(7, 19, 31, 0.9);
       border-bottom: 1px solid var(--border);
     }
     .nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; }
@@ -64,11 +63,13 @@
     .card h3 { color: var(--gold); font-size: 1.05rem; margin-bottom: 8px; }
     .card p { color: var(--muted); font-size: 0.94rem; }
     .gallery-img { width: 100%; height: 220px; object-fit: cover; border-radius: 12px; border: 1px solid var(--border); display: block; }
-    .contact-box {
-      background: var(--card); border: 1px solid var(--border); border-radius: 18px;
-      padding: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px;
+    .booking-box { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 24px; }
+    .booking-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; margin-top: 12px; }
+    .booking-form input, .booking-form select {
+      width: 100%; padding: 12px 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: #091d30; color: var(--text); font-family: inherit;
     }
-    footer { border-top: 1px solid var(--border); padding: 22px 0; color: var(--muted); font-size: 0.9rem; text-align: center; }
+    footer { border-top: 1px solid var(--border); padding: 22px 0; margin-top: 28px; color: var(--muted); font-size: 0.9rem; text-align: center; }
   </style>
 </head>
 <body>
@@ -78,7 +79,7 @@
       <nav class="nav-links">
         <a href="#services">الخدمات</a>
         <a href="#gallery">أعمالنا</a>
-        <a href="#contact">التواصل</a>
+        <a href="#booking">الحجز</a>
       </nav>
     </div>
   </header>
@@ -135,17 +136,22 @@
       </div>
     </section>
 
-    <section id="contact" class="section">
+    <section id="booking" class="section">
       <div class="container">
-        <div class="contact-box">
-          <div>
-            <h2 class="section-title" style="margin-bottom: 6px;">احجز فني التكييف</h2>
-            <p style="color: var(--muted);">نخدم الجيزة والقاهرة الكبرى — 01158097319 / 01221664210</p>
-          </div>
-          <div class="actions">
-            <a class="btn btn-primary" href="tel:01158097319">01158097319</a>
-            <a class="btn btn-secondary" href="tel:01221664210">01221664210</a>
-          </div>
+        <div class="booking-box">
+          <h2 class="section-title" style="margin-bottom: 4px;">احجز فني التكييف</h2>
+          <p style="color: var(--muted);">الجيزة والقاهرة الكبرى — 01158097319 / 01221664210</p>
+          <form id="bookingForm" class="booking-form">
+            <input type="text" id="clientName" placeholder="الاسم" required />
+            <input type="tel" id="clientPhone" placeholder="رقم الموبايل" required />
+            <select id="serviceType">
+              <option value="صيانة وتصليح">صيانة وتصليح</option>
+              <option value="تركيب وتأسيس">تركيب وتأسيس</option>
+              <option value="غسيل وتنظيف">غسيل وتنظيف</option>
+              <option value="شحن فريون">شحن فريون</option>
+            </select>
+            <button type="submit" class="btn btn-primary">إرسال الطلب واتساب</button>
+          </form>
         </div>
       </div>
     </section>
@@ -154,5 +160,16 @@
   <footer>
     <div class="container">© رويال لأعمال التكييف والصيانة — الجيزة والقاهرة الكبرى</div>
   </footer>
+
+  <script>
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('clientName').value.trim();
+      var phone = document.getElementById('clientPhone').value.trim();
+      var service = document.getElementById('serviceType').value;
+      var msg = 'طلب حجز فني تكييف - رويال%0Aالاسم: ' + encodeURIComponent(name) + '%0Aالموبايل: ' + encodeURIComponent(phone) + '%0Aالخدمة: ' + encodeURIComponent(service);
+      window.open('https://wa.me/201221664210?text=' + msg, '_blank', 'noopener');
+    });
+  </script>
 </body>
 </html>
